@@ -24,6 +24,30 @@
           "value": "若递推成立，只需前六项，就能求出这一规范化的恰有两个缺陷的着色计数的所有后续项。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero shift gives index seven and predecessors six through one. At length one there are no inter-column connections and hence the exact-two count is zero.",
+        "correspondence": {
+          "conclusion": "For every registered column count, the exact finite count satisfies the displayed signed integer recurrence with six predecessors.",
+          "correspondence": "The Lean literal count matches the source predicates. Substituting the column count n + 7 gives the universal range and precisely the six signed terms in the frozen display.",
+          "definitions": "The strip is two rows by n columns with three allowed colours, four bonds per consecutive column pair and no within-column bonds. The finite count enforces exactly two matching-colour bonds and the row-major first-appearance rule.",
+          "hypotheses": "The sequence is defined for positive widths and the recurrence begins at column count seven. Unused colours are allowed and the fixed row count and defect budget are two.",
+          "reviewer": "site-review-YjdCPdeJoT5i_-Tmulj09BjnIsIflcxXFLTKHLQ-ODw",
+          "scope": "The registered question is the first empirical formula of OEIS A229638 in issue #30838. The distinct empirical generating function on line 234 is credited to Colin Barker, 20 September 2018, and is equivalent to this recurrence once the six initial coefficients are fixed. A formal series statement also requires those coefficients and a series bridge. Other widths, budgets and recurrence minimality are outside this source question.",
+          "source_statement": "OEIS A229638 NAME and OFFSET define the sequence starting from one. The first FORMULA line gives the empirical equality. The fixed dossier quotes issue #30838 for the universal range."
+        },
+        "dependencies": "The standalone frozen definitions use Mathlib. The separate proof candidate imports Target and the cited pinned TrureTuring module containing HardinA229638Strip.result.",
+        "domains": "Arrays are functions from Fin 2 × Fin n to Fin 3, their cardinalities are natural numbers, and the recurrence uses integer arithmetic.",
+        "evidence": {
+          "audit_sha256": "391f7b65754dc2fd040acd80feab2d06be096de3ba4231e2a970617e81ef226c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "515c029ed31ac7b4d7db7afeaae31acd23aff89f3442e5c27e7e8e42e73baa92"
+        },
+        "nonvacuity": "The range contains index seven. For each length at least two, alternate constant columns (0,0) and (1,1) beginning with (0,0), up to the last column, then use (0,1). Each earlier transition has zero matching edges and the final transition has two. The first cell is zero and the palette is restricted to zero and one, so the array is canonical.",
+        "preparer": "site-publication-89cdcd46e99ae2f0411245b7925e9e98349ca0de",
+        "reviewer": "site-review-YjdCPdeJoT5i_-Tmulj09BjnIsIflcxXFLTKHLQ-ODw",
+        "source_sha256": "3b747a1c34a25af48081b66fd4d8de445ac52780152800099903654990f2d7f1",
+        "target_digest": "5d5619c894638cf0396772ad62e4a5614dbedbc352f97d06ac3702b00243d811"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "89cdcd46e99ae2f0411245b7925e9e98349ca0de",
         "sha256": "3b747a1c34a25af48081b66fd4d8de445ac52780152800099903654990f2d7f1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d5619c894638cf0396772ad62e4a5614dbedbc352f97d06ac3702b00243d811"
     }
   }
