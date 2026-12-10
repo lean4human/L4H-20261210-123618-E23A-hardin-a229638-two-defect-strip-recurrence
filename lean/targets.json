@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123618-E23A-hardin-a229638-two-defect-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the number of $2\\times n$ arrays over $\\{0,1,2\\}$ with exactly two monochromatic bonds and with colours first introduced in the order $0,1,2$ when the cells are read in row-major order. Does the empirical recurrence hold for every integer $n\\ge 7$?\n\n$$\na(n)=6a(n-1)-6a(n-2)-16a(n-3)+12a(n-4)+24a(n-5)+8a(n-6).\n$$",
+          "title": "The empirical recurrence for Hardin’s two-defect three-colour strips (OEIS A229638)",
+          "value": "The recurrence would determine every later count from the first six counts for these normalized colourings with exactly two defects."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为满足以下条件的 $2\\times n$ 数组的数目。数组取值于 $\\{0,1,2\\}$，恰有两条连边的两端同色，且按行优先顺序读取各格时，颜色按 $0,1,2$ 的顺序首次出现。下列经验递推是否对每个整数 $n\\ge 7$ 成立？\n\n$$\na(n)=6a(n-1)-6a(n-2)-16a(n-3)+12a(n-4)+24a(n-5)+8a(n-6).\n$$",
+          "title": "Hardin 双缺陷三色条带的经验递推（OEIS A229638）",
+          "value": "若递推成立，只需前六项，就能求出这一规范化的恰有两个缺陷的着色计数的所有后续项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229638, FORMULA, first line beginning “Empirical: a(n)”. NAME defines the arrays and OFFSET is 1,2. TrureTuring issue #30838 registers the recurrence for n ≥ 7, the first index with six positive predecessors.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited for the sequence entry and its counting definition. The entry labels the recurrence empirical. The archived text does not give its first author or posting date. TrureTuring issue #30838 registers its validity for n ≥ 7. The fixed Lean declaration D5.S3.StatisticalMechanics.Potts.StripDefects.HardinA229638Strip.result proves it for every such n from the literal array count.",
+        "revision": "89cdcd46e99ae2f0411245b7925e9e98349ca0de",
+        "sha256": "3b747a1c34a25af48081b66fd4d8de445ac52780152800099903654990f2d7f1"
+      },
+      "state": "preparing",
+      "target_digest": "5d5619c894638cf0396772ad62e4a5614dbedbc352f97d06ac3702b00243d811"
+    }
+  }
 }
