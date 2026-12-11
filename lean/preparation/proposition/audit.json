@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean definition also allows a zero-column input. The target calls it only at positive column counts, beginning with predecessors at one.",
+      "clause": "array-domain",
+      "conclusion": "The cardinality of the filtered finite universe is the literal sequence value assigned to the given column count.",
+      "definitions": "Fin 2 indexes the two rows, Fin n indexes the columns and Fin 3 has the palette values zero, one and two.",
+      "dependencies": "Mathlib supplies finite products, function-space finiteness and decidable predicates for the direct cardinality.",
+      "hypotheses": "An array function may use a proper subset of the palette. The exact defect and canonical predicates are imposed by the filter.",
+      "nonvacuity": "The function space is finite and inhabited for every column count. Filtering may give zero, which is a meaningful value.",
+      "quantifiers": "For every positive column count, the definition ranges over all functions from the two rows and the specified columns to the colour palette.",
+      "scope_and_credit": "The palette and shape are those in the OEIS NAME at archived HTML line 131, credited to R. H. Hardin as entry author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A strip with one column has no bonds. On a longer strip only a column with a next column contributes cross-column bonds.",
+      "clause": "bond-graph",
+      "conclusion": "The bond set used for scoring each column pair agrees with the horizontal, diagonal and antidiagonal connections in the source.",
+      "definitions": "The equal row pairs are the horizontal bonds. The two unequal row pairs are the diagonal and antidiagonal bonds.",
+      "dependencies": "The two finite bond sets enter hardin229638Defects on the ordered column list produced using List.ofFn.",
+      "hypotheses": "The empty internal set excludes vertical bonds. The column list gives consecutive pairs and excludes wraparound bonds.",
+      "nonvacuity": "For two columns the four listed ordered row pairs give four distinct bonds between distinct cells.",
+      "quantifiers": "Every consecutive pair of columns uses the same four row pairs, with each bond counted once from left to right.",
+      "scope_and_credit": "The frozen explanation spells out the OEIS NAME geometry. The dossier Problem, lines 33–42, specifies the same graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one column there are zero bonds and therefore zero accepted arrays. A score of one or three fails the equality.",
+      "clause": "defect-budget",
+      "conclusion": "The filter accepts precisely those canonical arrays whose total score equals two, as required by the source definition.",
+      "definitions": "hardin229638BondDefects counts equal endpoints by filtering finite row pairs. The column recursion adds these local counts.",
+      "dependencies": "The filter combines the additive defect definition with the empty internal set, the four adjacent bonds and the canonical predicate.",
+      "hypotheses": "The literal equality to two is imposed jointly with colour normalization and encodes the exact defect budget.",
+      "nonvacuity": "For each length at least two, alternate constant columns (0,0) and (1,1) beginning with (0,0) up to the last column, then take (0,1). Earlier transitions contribute zero and the final transition contributes exactly two equal-colour edges. The first cell is zero and all colours are in {0,1}, so the array is canonical.",
+      "quantifiers": "Every candidate array is checked. Every bond connecting endpoints of the same colour contributes one unit to its score.",
+      "scope_and_credit": "The OEIS NAME says exactly two mistakes. Here a mistake is an equal-colour bond under the recorded convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell of a nonempty array must be zero. Reading the columns to score bonds does not affect the canonical order on cells.",
+      "clause": "row-major-canonical",
+      "conclusion": "The universe is filtered to the normalized first-appearance representatives in row-major order before taking cardinality.",
+      "definitions": "The lifted finProdFinEquiv order ranks a cell by its row index times the column count plus its column index.",
+      "dependencies": "hardin229638Count instantiates the generic canonical predicate with Fin 2 × Fin n and the order lifted from finProdFinEquiv.",
+      "hypotheses": "The palette condition permits a colour to be absent. If colour two appears, colours zero and one must both occur earlier.",
+      "nonvacuity": "Using zero and one in that first-appearance order satisfies the canonical predicate. The final-mixed-column example uses only these two colours.",
+      "quantifiers": "For each cell and each colour strictly below the colour in that cell, there must exist an earlier cell showing that smaller colour.",
+      "scope_and_credit": "Row-major colour introduction comes from the OEIS NAME. The dossier Statement echo records the same rank and use of an optional subset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At shift zero, the left index is seven and the predecessors are six through one. Each increment advances all indices by one.",
+      "clause": "universal-range",
+      "conclusion": "The positive proposition states a recurrence at every registered index. A proof of this proposition answers the question affirmatively.",
+      "definitions": "The formal variable is a zero-based shift, while the physical column count on the left is n + 7.",
+      "dependencies": "OEIS OFFSET fixes the first sequence index at one. The issue registration as quoted in the dossier fixes the recurrence range.",
+      "hypotheses": "The recurrence range is supplied by the registered question and the six positive predecessor indices in the sequence.",
+      "nonvacuity": "The shift zero instance exists and every integer column count at least seven has a unique natural offset from seven.",
+      "quantifiers": "The question concerns every integer column count at least seven. The natural Lean parameter covers these through the substitution n ↦ n + 7.",
+      "scope_and_credit": "The empirical OEIS line omits a bound. Issue #30838 and dossier Problem, lines 24–31, supply the bound in the frozen question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance compares a(7) with a(6) through a(1). The equality omits any assertion about lower indices.",
+      "clause": "signed-recurrence",
+      "conclusion": "From nearest to furthest predecessor the coefficients are +6, −6, −16, +12, +24 and +8 in both statements. The left side is the literal count at n+7.",
+      "definitions": "For left index n + 7, the displayed predecessor arguments become n + 6, n + 5, n + 4, n + 3, n + 2 and n + 1.",
+      "dependencies": "The homogeneous integer equality uses the literal hardin229638Count value at each index and coerces the natural counts to integers.",
+      "hypotheses": "All six predecessors are positive under the registered threshold. Counts are converted from natural values for signed arithmetic.",
+      "nonvacuity": "This is an identity for a defined finite count at every eligible index. The displayed finite data alone do not give that universal result.",
+      "quantifiers": "For a single arbitrary natural shift, every term of the identity refers to the same canonical counting function at its prescribed index.",
+      "scope_and_credit": "This is the first empirical OEIS FORMULA line. The adjacent empirical generating function is a separate formulation with its own credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero counts remain zero after coercion. A negative intermediate subtotal remains a signed integer until the full expression is evaluated.",
+      "clause": "integer-arithmetic",
+      "conclusion": "The right side is interpreted in the same integer ring as the left side and preserves all plus and minus signs.",
+      "definitions": "Each count is computed as a natural cardinality and then used in integer arithmetic. The left-hand cast fixes the equality type.",
+      "dependencies": "The typed left side and the coercions on the right use Mathlib integer arithmetic and natural numbers as input counts.",
+      "hypotheses": "The two negative coefficients require signed subtraction for the stated linear recurrence, with no saturation rule.",
+      "nonvacuity": "Naturals embed into integers, so every count used in the formula has a defined signed interpretation at every eligible index.",
+      "quantifiers": "The integer interpretation applies to every shift and to each count term appearing in the signed equality.",
+      "scope_and_credit": "The integer formulation makes explicit the signed operations already written in the empirical OEIS FORMULA line.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "515c029ed31ac7b4d7db7afeaae31acd23aff89f3442e5c27e7e8e42e73baa92",
+  "repository": "lean4human/L4H-20261210-123618-E23A-hardin-a229638-two-defect-strip-recurrence",
+  "reviewer_operation": "site-review-YjdCPdeJoT5i_-Tmulj09BjnIsIflcxXFLTKHLQ-ODw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original OEIS NAME, OFFSET and first FORMULA line, the issue range recorded in the dossier, both decoded translations and the frozen README and Target were checked together. The seven anchors cover the array domain, bond graph, exact defect count, normalization, universal index range, all six signed terms and integer interpretation. The separately credited ordinary generating function in the next FORMULA line has its own initial-coefficient and formal-series obligations. It is recorded with its location in the review evidence.",
+  "source_digest": "3b747a1c34a25af48081b66fd4d8de445ac52780152800099903654990f2d7f1",
+  "target_id": "proposition"
+}

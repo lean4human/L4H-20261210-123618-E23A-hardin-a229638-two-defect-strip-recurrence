@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of $2\\times n$ arrays over $\\{0,1,2\\}$",
+      "id": "array-domain",
+      "lean_fragment": "def hardin229638Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 2 × Fin n → Fin 3 =>\n    @hardin229638Canonical (Fin 2 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardin229638Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 2 × Fin n → Fin 3 =>\n    hardin229638Defects hardin229638InternalBonds hardin229638AdjacentBonds\n      (List.ofFn fun j i => A (i, j)) = 2 ∧\n    (@hardin229638Canonical (Fin 2 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each pair of consecutive columns is joined by four bonds, two horizontal and two diagonal. These are all the bonds.",
+      "id": "bond-graph",
+      "lean_fragment": "def hardin229638InternalBonds : Finset (Fin 2 × Fin 2) := ∅\n\n-- Between consecutive columns, each row in the first is joined to each row in the next.\ndef hardin229638AdjacentBonds : Finset (Fin 2 × Fin 2) :=\n  {(0, 0), (1, 1), (1, 0), (0, 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with exactly two monochromatic bonds",
+      "id": "defect-budget",
+      "lean_fragment": "def hardin229638BondDefects {q k : ℕ} (bonds : Finset (Fin k × Fin k))\n    (left right : Fin k → Fin q) : ℕ :=\n  (bonds.filter fun e => left e.1 = right e.2).card\n\ndef hardin229638TailDefects {q k : ℕ} (internal adjacent : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | left, right :: rest =>\n      hardin229638BondDefects adjacent left right +\n        hardin229638BondDefects internal right right +\n        hardin229638TailDefects internal adjacent right rest\n\ndef hardin229638Defects {q k : ℕ} (internal adjacent : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | first :: rest =>\n      hardin229638BondDefects internal first first +\n        hardin229638TailDefects internal adjacent first rest\n\n-- Each smaller colour must have occurred at an earlier cell.\ndef hardin229638Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b\n\n-- The order for introducing colours is row-major, even though bonds are counted by column.\ndef hardin229638Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 2 × Fin n → Fin 3 =>\n    @hardin229638Canonical (Fin 2 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardin229638Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 2 × Fin n → Fin 3 =>\n    hardin229638Defects hardin229638InternalBonds hardin229638AdjacentBonds\n      (List.ofFn fun j i => A (i, j)) = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Row-major order reads the top row from left to right, then the bottom row from left to right. At each cell, every smaller colour must already have appeared. An array may use fewer than three colours.",
+      "id": "row-major-canonical",
+      "lean_fragment": "def hardin229638Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b\n\n-- The order for introducing colours is row-major, even though bonds are counted by column.\ndef hardin229638Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 2 × Fin n → Fin 3 =>\n    @hardin229638Canonical (Fin 2 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardin229638Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 2 × Fin n → Fin 3 =>\n    hardin229638Defects hardin229638InternalBonds hardin229638AdjacentBonds\n      (List.ofFn fun j i => A (i, j)) = 2 ∧\n    (@hardin229638Canonical (Fin 2 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the empirical recurrence hold for every integer $n\\ge 7$?",
+      "id": "universal-range",
+      "lean_fragment": "∀ n : ℕ,\n    (hardin229638Count (n + 7) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=6a(n-1)-6a(n-2)-16a(n-3)+12a(n-4)+24a(n-5)+8a(n-6).\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "(hardin229638Count (n + 7) : ℤ) =\n      6 * hardin229638Count (n + 6) - 6 * hardin229638Count (n + 5) -\n        16 * hardin229638Count (n + 4) + 12 * hardin229638Count (n + 3) +\n        24 * hardin229638Count (n + 2) + 8 * hardin229638Count (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is interpreted over $\\mathbb{Z}$.",
+      "id": "integer-arithmetic",
+      "lean_fragment": "    (hardin229638Count (n + 7) : ℤ) =\n      6 * hardin229638Count (n + 6) - 6 * hardin229638Count (n + 5) -\n        16 * hardin229638Count (n + 4) + 12 * hardin229638Count (n + 3) +\n        24 * hardin229638Count (n + 2) + 8 * hardin229638Count (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-89cdcd46e99ae2f0411245b7925e9e98349ca0de",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines the literal row-major canonical count with exactly two monochromatic bonds and registers the signed recurrence at every column count from seven.",
+      "credit": "R. H. Hardin is the A229638 entry author. Its recurrence line is labelled empirical and has no separate author or date in the archived entry. TrureTuring issue #30838 states the registered range, and TrureTuring supplies the fixed formal proof.",
+      "motivation": "A sixth-order recurrence would determine all later canonical strip counts from the first six values by integer arithmetic.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of $2\\times n$ arrays over $\\{0,1,2\\}$ with exactly two monochromatic bonds and with colours first introduced in the order $0,1,2$ when the cells are read in row-major order. Does the empirical recurrence hold for every integer $n\\ge 7$?\n\n$$\na(n)=6a(n-1)-6a(n-2)-16a(n-3)+12a(n-4)+24a(n-5)+8a(n-6).\n$$",
+      "title": "The empirical recurrence for Hardin’s two-defect three-colour strips (OEIS A229638)"
+    },
+    "zh": {
+      "contribution": "冻结目标直接计数恰有两条同色边的行优先规范数组，并登记所有列数至少为七时的有符号递推。",
+      "credit": "R. H. Hardin 是 A229638 的条目作者。归档中的递推行标为经验公式，没有单独署名或日期。TrureTuring 第 #30838 号议题明确登记范围，该团队提供了固定版本的形式证明。",
+      "motivation": "这条六阶递推用整数运算从前六项确定规范化条带计数的所有后续项。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足以下条件的 $2\\times n$ 数组的数目。数组取值于 $\\{0,1,2\\}$，恰有两条连边的两端同色，且按行优先顺序读取各格时，颜色按 $0,1,2$ 的顺序首次出现。下列经验递推是否对每个整数 $n\\ge 7$ 成立？\n\n$$\na(n)=6a(n-1)-6a(n-2)-16a(n-3)+12a(n-4)+24a(n-5)+8a(n-6).\n$$",
+      "title": "Hardin 双缺陷三色条带的经验递推（OEIS A229638）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123618-E23A-hardin-a229638-two-defect-strip-recurrence",
+  "review_scope": {
+    "boundary_cases": "The zero shift gives index seven and predecessors six through one. At length one there are no inter-column connections and hence the exact-two count is zero.",
+    "correspondence": {
+      "conclusion": "For every registered column count, the exact finite count satisfies the displayed signed integer recurrence with six predecessors.",
+      "correspondence": "The Lean literal count matches the source predicates. Substituting the column count n + 7 gives the universal range and precisely the six signed terms in the frozen display.",
+      "definitions": "The strip is two rows by n columns with three allowed colours, four bonds per consecutive column pair and no within-column bonds. The finite count enforces exactly two matching-colour bonds and the row-major first-appearance rule.",
+      "hypotheses": "The sequence is defined for positive widths and the recurrence begins at column count seven. Unused colours are allowed and the fixed row count and defect budget are two.",
+      "reviewer": "site-review-YjdCPdeJoT5i_-Tmulj09BjnIsIflcxXFLTKHLQ-ODw",
+      "scope": "The registered question is the first empirical formula of OEIS A229638 in issue #30838. The distinct empirical generating function on line 234 is credited to Colin Barker, 20 September 2018, and is equivalent to this recurrence once the six initial coefficients are fixed. A formal series statement also requires those coefficients and a series bridge. Other widths, budgets and recurrence minimality are outside this source question.",
+      "source_statement": "OEIS A229638 NAME and OFFSET define the sequence starting from one. The first FORMULA line gives the empirical equality. The fixed dossier quotes issue #30838 for the universal range."
+    },
+    "dependencies": "The standalone frozen definitions use Mathlib. The separate proof candidate imports Target and the cited pinned TrureTuring module containing HardinA229638Strip.result.",
+    "domains": "Arrays are functions from Fin 2 × Fin n to Fin 3, their cardinalities are natural numbers, and the recurrence uses integer arithmetic.",
+    "nonvacuity": "The range contains index seven. For each length at least two, alternate constant columns (0,0) and (1,1) beginning with (0,0), up to the last column, then use (0,1). Each earlier transition has zero matching edges and the final transition has two. The first cell is zero and the palette is restricted to zero and one, so the array is canonical.",
+    "preparer": "site-publication-89cdcd46e99ae2f0411245b7925e9e98349ca0de",
+    "reviewer": "site-review-YjdCPdeJoT5i_-Tmulj09BjnIsIflcxXFLTKHLQ-ODw",
+    "source_sha256": "3b747a1c34a25af48081b66fd4d8de445ac52780152800099903654990f2d7f1",
+    "target_digest": "5d5619c894638cf0396772ad62e4a5614dbedbc352f97d06ac3702b00243d811"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229638, FORMULA, first line beginning “Empirical: a(n)”. NAME defines the arrays and OFFSET is 1,2. TrureTuring issue #30838 registers the recurrence for n ≥ 7, the first index with six positive predecessors.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited for the sequence entry and its counting definition. The entry labels the recurrence empirical. The archived text does not give its first author or posting date. TrureTuring issue #30838 registers its validity for n ≥ 7. The fixed Lean declaration D5.S3.StatisticalMechanics.Potts.StripDefects.HardinA229638Strip.result proves it for every such n from the literal array count.",
+    "revision": "89cdcd46e99ae2f0411245b7925e9e98349ca0de",
+    "sha256": "3b747a1c34a25af48081b66fd4d8de445ac52780152800099903654990f2d7f1"
+  },
+  "source_digest": "3b747a1c34a25af48081b66fd4d8de445ac52780152800099903654990f2d7f1",
+  "sources": {
+    "README.md": {
+      "sha256": "3b747a1c34a25af48081b66fd4d8de445ac52780152800099903654990f2d7f1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- A strip has no bonds within a column.\ndef hardin229638InternalBonds : Finset (Fin 2 × Fin 2) := ∅\n\n-- Between consecutive columns, each row in the first is joined to each row in the next.\ndef hardin229638AdjacentBonds : Finset (Fin 2 × Fin 2) :=\n  {(0, 0), (1, 1), (1, 0), (0, 1)}\n\n-- Count the bonds with equal colours at both endpoints.\ndef hardin229638BondDefects {q k : ℕ} (bonds : Finset (Fin k × Fin k))\n    (left right : Fin k → Fin q) : ℕ :=\n  (bonds.filter fun e => left e.1 = right e.2).card\n\ndef hardin229638TailDefects {q k : ℕ} (internal adjacent : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | left, right :: rest =>\n      hardin229638BondDefects adjacent left right +\n        hardin229638BondDefects internal right right +\n        hardin229638TailDefects internal adjacent right rest\n\ndef hardin229638Defects {q k : ℕ} (internal adjacent : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | first :: rest =>\n      hardin229638BondDefects internal first first +\n        hardin229638TailDefects internal adjacent first rest\n\n-- Each smaller colour must have occurred at an earlier cell.\ndef hardin229638Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b\n\n-- The order for introducing colours is row-major, even though bonds are counted by column.\ndef hardin229638Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 2 × Fin n → Fin 3 =>\n    @hardin229638Canonical (Fin 2 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardin229638Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 2 × Fin n → Fin 3 =>\n    hardin229638Defects hardin229638InternalBonds hardin229638AdjacentBonds\n      (List.ofFn fun j i => A (i, j)) = 2 ∧\n    (@hardin229638Canonical (Fin 2 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n-- The index n + 7 runs through every column count at least seven.\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardin229638Count (n + 7) : ℤ) =\n      6 * hardin229638Count (n + 6) - 6 * hardin229638Count (n + 5) -\n        16 * hardin229638Count (n + 4) + 12 * hardin229638Count (n + 3) +\n        24 * hardin229638Count (n + 2) + 8 * hardin229638Count (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "5d5619c894638cf0396772ad62e4a5614dbedbc352f97d06ac3702b00243d811"
+  },
+  "target_id": "proposition"
+}
